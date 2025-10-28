@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyNet Cyber</title>
+</head>
+<body>
+    <h1>Welcome to MyNet Cyber</h1>
+    <p>This is a test page served from the default path.</p>
+    <p>API status: <span id="status">Loading...</span></p>
+    <script>
+        fetch('/api/status')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('status').textContent = data.status;
+            })
+            .catch(err => {
+                document.getElementById('status').textContent = 'Error: ' + err.message;
+            });
+    </script>
+</body>
+</html>
